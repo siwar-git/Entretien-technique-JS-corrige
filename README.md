@@ -5,5 +5,5 @@
 ## Exercice de developpment (40min)
 - Essayer de corriger les bugs
 - Expliquer votre code avec des commentaires claires et consises
-- Tester les solutions (Expliquer votres action de test)
+- Tester les solutions (Expliquer votre action de test)
 - Commiter votre code
