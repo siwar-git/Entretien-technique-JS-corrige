@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application de Gestion d'Utilisateurs</title>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- jQuery UI -->
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <!-- Include Bootstrap 4 CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Include Bootstrap 4 JS -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <!-- Include Chart 3 JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.0/chart.min.js"></script>
+
+    <!-- le fichier ui.template.js -->
+    <script src="js/ui.template.js"></script>
+    <!-- le fichier ui.backend.js -->
+    <script src="js/ui.backend.js"></script>
+    <!-- le fichier ui.dashboard.js -->
+    <script src="js/ui.dashboard.js"></script>
+    <!-- le fichier ui.user.js -->
+    <script src="js/ui.user.js"></script>
+    <!-- le fichier ui.users.js -->
+    <script src="js/ui.users.js"></script>
+    <!-- le fichier ui.navbar.js -->
+    <script src="js/ui.navbar.js"></script>
+
+    <!-- votre fichier CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Bootstrap 4 Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="#">My Application</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="#dashboard" id="dashboard-link">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#users" id="users-link">Users</a>
+                </li>
+            </ul>
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#add-user" id="add-user-button">Add New User</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Container for the rest of your content -->
+    <div class="container"></div>
+
+    <!-- Your JavaScript code here -->
+    <script>
+        $(document).ready(function () {
+            // Function to load and display a widget based on URL hash
+            function loadWidget(hash, backend) {
+                var widgetContainer = $(".container");
+
+                if (hash === "#dashboard" || hash === "") {
+                    widgetContainer.dashboard({
+                        backend: backend
+                    });
+                } else if (hash === "#users") {
+                    widgetContainer.users({
+                        backend: backend
+                    });
+                } else if (hash === "#add-user") {
+                    widgetContainer.user({
+                        action: 'add',
+                        backend: backend
+                    });
+                }
+            }
+
+            // initiate backend
+            var backend = $('body').backend().data('ui-backend');
+            // Handle initial page load based on URL hash
+            loadWidget(window.location.hash, backend);
+
+            // Handle Navbar link clicks with URL fragment updates
+            $('#dashboard-link').on('click', function () {
+                loadWidget("#dashboard", backend);
+                window.location.hash = "#dashboard";
+            });
+
+            $('#users-link').on('click', function () {
+                loadWidget("#users", backend);
+                window.location.hash = "#users";
+            });
+
+            // Handle Add New User button click (You can add your logic here)
+            $('#add-user-button').on('click', function () {
+                loadWidget("#add-user", backend);
+                window.location.hash = "#add-user";
+            });
+        });
+    </script>
+</body>
+
+</html>

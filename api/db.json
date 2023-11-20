@@ -1,0 +1,100 @@
+{
+    "users": [
+        {
+          "id": 3,
+          "firstname": "Alia",
+          "lastname": "Karim",
+          "age": 28,
+          "country": "Tunisia",
+          "gender": "Female"
+        },
+      {
+        "id": 1,
+        "firstname": "John",
+        "lastname": "Doe",
+        "age": 30,
+        "country": "USA",
+        "gender": "Male"
+      },
+      {
+        "id": 2,
+        "firstname": "Jane",
+        "lastname": "Smith",
+        "age": 25,
+        "country": "Canada",
+        "gender": "Female"
+      },
+      {
+        "id": 3,
+        "firstname": "Alice",
+        "lastname": "Johnson",
+        "age": 28,
+        "country": "UK",
+        "gender": "Female"
+      },
+      {
+        "id": 4,
+        "firstname": "Bob",
+        "lastname": "Brown",
+        "age": 35,
+        "country": "USA",
+        "gender": "Male"
+      },
+      {
+        "id": 4,
+        "firstname": "Bob",
+        "lastname": "Brown",
+        "age": 35,
+        "country": "USA",
+        "gender": "Male"
+      },
+      {
+        "id": 4,
+        "firstname": "Karim",
+        "lastname": "Yam",
+        "age": 35,
+        "country": "USA",
+        "gender": "Male"
+      },
+      {
+        "id": 4,
+        "firstname": "Samir",
+        "lastname": "Darcher",
+        "age": 35,
+        "country": "Tunisia",
+        "gender": "Male"
+      },
+      {
+        "id": 4,
+        "firstname": "Ahmed",
+        "lastname": "Doe",
+        "age": 35,
+        "country": "Tunisia",
+        "gender": "Male"
+      }
+    ],
+    "stats": {
+      "countryStats": [
+        {
+          "country": "Tunisia",
+          "maleCount": 15,
+          "femaleCount": 12
+        },
+        {
+          "country": "Canada",
+          "maleCount": 13,
+          "femaleCount": 10
+        },
+        {
+          "country": "China",
+          "maleCount": 20,
+          "femaleCount": 21
+        },
+        {
+          "country": "USA",
+          "maleCount": 20,
+          "femaleCount": 15
+        }
+      ]
+    }
+  }
