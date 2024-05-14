@@ -2,7 +2,7 @@ $.widget('ui.backend', {
     apiUrl: 'http://127.0.0.1:3000',
     getUsersStats: function () {
         return $.ajax({
-            url: this.apiUrl + '/api/users/stats',
+            url: this.apiUrl + '/stats',
             type: 'GET',
             dataType: 'json'
         })
@@ -10,7 +10,7 @@ $.widget('ui.backend', {
 
     getUsers: function () {
         return $.ajax({
-            url:  this.apiUrl + '/api/users',
+            url:  this.apiUrl + '/users',
             type: 'GET',
             dataType: 'json'
         });
@@ -18,7 +18,7 @@ $.widget('ui.backend', {
 
     getUser: function (userId) {
         return $.ajax({
-            url:  this.apiUrl + `/api/user/${userId}`,
+            url:  this.apiUrl + `/user/${userId}`,
             type: 'GET',
             dataType: 'json'
         });
@@ -26,7 +26,7 @@ $.widget('ui.backend', {
 
     addUser: function (user) {
         return $.ajax({
-            url:  this.apiUrl + '/api/user',
+            url:  this.apiUrl + '/users',
             type: 'POST',
             dataType: 'json',
             contentType: 'application/json',
@@ -36,7 +36,7 @@ $.widget('ui.backend', {
 
     updateUser: function (userId, updatedUser) {
         return $.ajax({
-            url:  this.apiUrl + `/api/user/${userId}`,
+            url:  this.apiUrl + `/user/${userId}`,
             type: 'PUT',
             dataType: 'json',
             contentType: 'application/json',
